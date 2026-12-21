@@ -596,5 +596,120 @@
     "razon": "Renaissance Periodization (Dr. Mike Israetel). Resumen en español: 10 errores frecuentes en la extensión de tríceps en polea: codos que se mueven, impulso con el torso, recorrido y agarre.",
     "confianza": "alta",
     "verificado_oembed": true
+  },
+  {
+    "id": "curl-predicador",
+    "titulo": "How to PROPERLY Do The Machine Preacher Curl (LEARN FAST) | Eb & Swole | Men’s Health Muscle",
+    "canal": "Men’s Health Muscle",
+    "url": "https://www.youtube.com/watch?v=R-8Sa0_qiws",
+    "idioma": "en",
+    "duracion": "7:40",
+    "publicado": "2023-02-06",
+    "inicio_seg": null,
+    "cues": [
+      "Axila bien pegada al borde del pad y la parte de atrás del brazo apoyada entera: el codo no se mueve en toda la serie",
+      "Bajar lento hasta casi estirar el brazo (sin soltar la tensión abajo): esa parte estirada es la que más hace crecer",
+      "Subir sin balancear el torso y apretar el bíceps arriba un instante antes de volver a bajar"
+    ],
+    "errores": [
+      "Levantar los codos o el cuerpo del pad para ayudarse a subir",
+      "Dejar caer el peso en la bajada y rebotar abajo",
+      "No llegar abajo por usar demasiado peso (medias repeticiones)"
+    ],
+    "razon": "Ebenezer Samuel (C.S.C.S., director de fitness de Men's Health) explica el predicador en máquina paso a paso: ajuste del asiento, apoyo del brazo y recorrido. Está en inglés porque las opciones en español que aparecieron eran tutoriales sin credenciales y más flojos; los mismos puntos aplican con barra Z.",
+    "confianza": "media",
+    "verificado_oembed": true
+  },
+  {
+    "id": "remo-polea-baja",
+    "titulo": "💪 Cómo hacer REMO en polea baja correctamente (sin lesiones) 🛑 Tutorial",
+    "canal": "Entrenador Personal - Malagaentrena",
+    "url": "https://www.youtube.com/watch?v=duJvtG1qIko",
+    "idioma": "es",
+    "duracion": "6:59",
+    "publicado": "2025-04-07",
+    "inicio_seg": null,
+    "cues": [
+      "Pecho alto y espalda neutra; el torso queda casi quieto, apenas un poco de inclinación",
+      "Tirar llevando los codos hacia atrás y pegados al cuerpo, hasta que el agarre llegue al abdomen",
+      "Volver controlado dejando que los omóplatos se separen hacia adelante, sin redondear la zona lumbar"
+    ],
+    "errores": [
+      "Remar balanceando el torso hacia atrás y adelante para mover más peso",
+      "Redondear la espalda baja al estirar",
+      "Tirar con los brazos y encoger los hombros hacia las orejas"
+    ],
+    "razon": "Entrenador personal en español que explica el remo en polea baja con variantes de agarre, errores comunes y consejos técnicos. Video completo y horizontal; no encontré uno equivalente de un canal con credenciales académicas en español.",
+    "confianza": "media",
+    "verificado_oembed": true
+  },
+  {
+    "id": "press-frances",
+    "titulo": "How to Do SKULLCRUSHERS for BIG Triceps | Targeting The Muscle Series",
+    "canal": "Renaissance Periodization",
+    "url": "https://www.youtube.com/watch?v=8t2a93BjDec",
+    "idioma": "en",
+    "duracion": "14:01",
+    "publicado": "2023-02-02",
+    "inicio_seg": null,
+    "cues": [
+      "Brazos un poco inclinados hacia atrás (no verticales) para que el tríceps tenga tensión arriba",
+      "Bajar la barra Z lento por detrás de la frente, hacia la coronilla, buscando estiramiento profundo",
+      "Codos estables apuntando al techo; extender solo desde el codo, sin convertirlo en press"
+    ],
+    "errores": [
+      "Abrir los codos hacia afuera al subir",
+      "Mover los hombros y transformarlo en un press de banca cerrado",
+      "Bajar rápido y rebotar en el estiramiento"
+    ],
+    "razon": "Dr. Mike Israetel (PhD en Ciencias del Deporte) en la serie Targeting The Muscle de RP: cómo hacer el press francés para hipertrofia (trayectoria, profundidad, posición del brazo y errores). Está en inglés porque es claramente superior a las opciones en español, que son tutoriales de 1-2 minutos.",
+    "confianza": "alta",
+    "verificado_oembed": true
+  },
+  {
+    "id": "curl-bayesiano",
+    "titulo": "CURL BAYESIAN ¿EL MEJOR EJERCICIO de BÍCEPS? TUTORIAL y CLAVES para máxima hipertrofia",
+    "canal": "Sergio M. Coach",
+    "url": "https://www.youtube.com/watch?v=cbR-Lyh2htk",
+    "idioma": "es",
+    "duracion": "6:57",
+    "publicado": "2024-07-07",
+    "inicio_seg": null,
+    "cues": [
+      "De espaldas a la polea baja, un paso adelante, brazo detrás del cuerpo: el bíceps arranca bien estirado",
+      "Codo fijo un poco por detrás del torso; flexionar solo el codo, sin que el hombro se vaya hacia adelante",
+      "Bajar lento hasta el estiramiento completo y mantener el tronco firme, sin rotar ni inclinarse de costado"
+    ],
+    "errores": [
+      "Llevar el codo hacia adelante al subir (pasa a ser un curl común y se pierde el estiramiento)",
+      "Usar demasiado peso y compensar con el torso",
+      "Cortar el recorrido abajo y no llegar al estiramiento"
+    ],
+    "razon": "Tutorial completo en español del curl bayesiano: colocación, recorrido y claves para hipertrofia. El canal es de un entrenador, pero no se confirmaron credenciales académicas; los cues coinciden con la explicación de Menno Henselmans, que popularizó el ejercicio.",
+    "confianza": "media",
+    "verificado_oembed": true
+  },
+  {
+    "id": "hiperextension-45",
+    "titulo": "¡NO hagas extensiones de espalda de esta forma!",
+    "canal": "Squat University Español",
+    "url": "https://www.youtube.com/watch?v=nMiVlx_gUzQ",
+    "idioma": "es",
+    "duracion": "3:30",
+    "publicado": "2025-04-16",
+    "inicio_seg": null,
+    "cues": [
+      "Pad a la altura de la cadera (no de la panza), para poder doblarte desde la cadera",
+      "Columna bloqueada con el tronco firme; el movimiento sale solo de la cadera, como una bisagra",
+      "Subir apretando glúteos hasta que el cuerpo quede en línea recta, sin pasarse"
+    ],
+    "errores": [
+      "Subir arqueando la zona lumbar por encima de la línea del cuerpo",
+      "Moverse redondeando y extendiendo la espalda en vez de la cadera",
+      "Hacerlo rápido y con rebote"
+    ],
+    "razon": "Dr. Aaron Horschig (fisioterapeuta, Squat University) en su canal oficial doblado al español: la hiperextensión a 45° se hace con la columna fija y moviendo la cadera, así trabajan glúteos y femorales y no la lumbar.",
+    "confianza": "alta",
+    "verificado_oembed": true
   }
 ]

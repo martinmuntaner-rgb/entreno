@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/calculos.test.ts"
+    "test": "node --test tests/calculos.test.ts tests/plan.test.ts"
   },
   "dependencies": {
     "preact": "^11.3.0"

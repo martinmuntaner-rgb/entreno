@@ -1,21 +1,21 @@
 import { useState } from 'preact/hooks'
 import { ejercicio } from '../data/ejercicios'
-import { SEMANAS, TECNICAS, sesion, semanaDeFecha } from '../data/plan'
+import { TECNICAS, semanas, sesion, semanaDeFecha } from '../data/plan'
 import { hoy, useEstado } from '../lib/store'
 import { Card, fechaCorta } from '../ui/comp'
 
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 const BLOQUES = [
-  'Bloque 1 (sem. 1-4): transición y acumulación. Fijar cargas, progresión doble, RIR 1-2.',
-  'Bloque 2 (sem. 5-8): pendiente de aprobación tras la auditoría.',
-  'Bloque 3 (sem. 9-12): pendiente de aprobación tras la auditoría.',
+  'Bloque 1 (sem. 1-4) · Base: fijar cargas y sumar volumen de a poco.',
+  'Bloque 2 (sem. 5-8) · Más carga: básicos más pesados, más brazos y pecho. Semana 8 liviana.',
+  'Bloque 3 (sem. 9-12) · Pico y cierre: el estímulo más alto y después medir.',
 ]
 
 export function Plan({ irA }: { irA: (r: string) => void }) {
   const s = useEstado()
   const actual = semanaDeFecha(hoy())
   const [n, setN] = useState(actual)
-  const sem = SEMANAS[n - 1]
+  const sem = semanas()[n - 1]
   const [abierta, setAbierta] = useState<string | null>(null)
 
   return (
@@ -29,7 +29,7 @@ export function Plan({ irA }: { irA: (r: string) => void }) {
         </div>
         <button onClick={() => setN(Math.min(12, n + 1))} disabled={n === 12} aria-label="Semana siguiente">→</button>
       </div>
-      <div class={'aviso' + (sem.provisoria ? '' : ' ok')}>{sem.objetivo}</div>
+      <div class="aviso ok">{sem.objetivo}</div>
       <p class="small muted">{BLOQUES[sem.bloque - 1]}</p>
 
       {sem.dias.map((id, i) => {
@@ -46,7 +46,7 @@ export function Plan({ irA }: { irA: (r: string) => void }) {
                 {x.prescripciones.map((p) => (
                   <li>
                     <button class="ghost" style="padding: 0; min-height: 0; text-align: left" onClick={() => irA('ejercicio/' + p.ejercicio)}><b>{ejercicio(p.ejercicio).nombre}</b></button>
-                    <p class="muted small">{p.series}×{p.repMin}-{p.repMax}{p.porLado ? ' por lado' : ''} · RIR {p.rir.join('-')} · {Math.round(p.descansoSeg / 60 * 10) / 10} min{p.tecnica !== 'ninguna' ? ' · 10+10 en la última' : ''}</p>
+                    <p class="muted small">{p.series}×{p.repMin}-{p.repMax}{p.porLado ? ' por lado' : ''} · RIR {p.rir.join('-')} · {Math.round(p.descansoSeg / 60 * 10) / 10} min{p.tecnica !== 'ninguna' ? ' · 10+10 en la última' : ''}{p.alFallo ? ' · última al fallo' : ''}</p>
                   </li>
                 ))}
               </ul>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks'
 import type { Estado } from '../data/types'
-import { INICIO_PLAN } from '../data/plan'
+import { INICIO_PLAN, configurarDescargas } from '../data/plan'
 
 // Datos reales y de demostración se guardan en claves distintas: nunca se mezclan.
 const CLAVE = { real: 'entreno.real.v1', demo: 'entreno.demo.v1' } as const
@@ -33,12 +33,14 @@ function leer(modo: Estado['modo']): Estado {
 
 let modo: Estado['modo'] = (localStorage.getItem(CLAVE_MODO) as Estado['modo']) || 'real'
 let estado: Estado = leer(modo)
+configurarDescargas(estado.semanasDescarga)
 const subs = new Set<() => void>()
 
 export const getEstado = () => estado
 
 export function actualizar(fn: (s: Estado) => Estado) {
   estado = fn(estado)
+  configurarDescargas(estado.semanasDescarga)
   localStorage.setItem(CLAVE[estado.modo], JSON.stringify(estado))
   subs.forEach((f) => f())
 }
@@ -47,6 +49,7 @@ export function cambiarModo(m: Estado['modo']) {
   modo = m
   localStorage.setItem(CLAVE_MODO, m)
   estado = leer(m)
+  configurarDescargas(estado.semanasDescarga)
   subs.forEach((f) => f())
 }
 
@@ -57,6 +60,7 @@ export function reemplazar(s: Estado) {
 export function borrarModoActual() {
   localStorage.removeItem(CLAVE[estado.modo])
   estado = estadoVacio(estado.modo)
+  configurarDescargas([])
   subs.forEach((f) => f())
 }
 

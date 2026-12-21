@@ -45,6 +45,7 @@ export interface Prescripcion {
   aproximacion: boolean
   tecnica: Tecnica
   porLado?: boolean
+  alFallo?: boolean // última serie al fallo técnico
 }
 
 export type TipoDia = 'fuerza' | 'carrera' | 'descanso'
@@ -177,6 +178,7 @@ export interface Estado {
   dieta?: Dieta
   referencias?: Record<string, number>
   pesoInicial?: number
+  semanasDescarga?: number[]
   sesiones: SesionHecha[]
   carreras: Carrera[]
   diario: Diario[]

@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks'
-import { SEMANAS, sesion, sesionDeFecha, semanaDeFecha, sumarDias } from '../data/plan'
+import { semanas, sesion, sesionDeFecha, semanaDeFecha, sumarDias } from '../data/plan'
 import type { Diario } from '../data/types'
 import { promedio7 } from '../lib/calculos'
 import { actualizar, hoy, useEstado } from '../lib/store'
@@ -10,7 +10,7 @@ export function Inicio({ irA }: { irA: (r: string) => void }) {
   const fecha = hoy()
   const semana = semanaDeFecha(fecha)
   const ses = sesion(semana, sesionDeFecha(fecha))
-  const antesDelPlan = fecha < SEMANAS[0].inicio
+  const antesDelPlan = fecha < semanas()[0].inicio
   const d = s.diario.find((x) => x.fecha === fecha)
   const pesos = s.diario.filter((x) => x.peso).sort((a, b) => a.fecha.localeCompare(b.fecha))
   const ultPeso = pesos[pesos.length - 1]
@@ -44,7 +44,7 @@ export function Inicio({ irA }: { irA: (r: string) => void }) {
       {antesDelPlan && <div class="aviso ok">El plan arranca el lunes 21/12. Hoy podés cargar tu peso para tener la línea de base.</div>}
 
       <Card destacada>
-        <p class="muted small">Semana {semana} · bloque {SEMANAS[semana - 1].bloque}{SEMANAS[semana - 1].provisoria ? ' · provisoria' : ''}</p>
+        <p class="muted small">Semana {semana} · bloque {semanas()[semana - 1].bloque}{semanas()[semana - 1].provisoria ? ' · provisoria' : ''}</p>
         <h2>{ses.nombre}</h2>
         {ses.tipo === 'fuerza' && <p class="muted">{ses.prescripciones.length} ejercicios · RIR {ses.prescripciones[0].rir.join('-')}</p>}
         {ses.carrera && <p class="muted">{ses.carrera.kmMin}-{ses.carrera.kmMax} km · {ses.carrera.nota}</p>}

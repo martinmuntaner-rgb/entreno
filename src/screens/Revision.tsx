@@ -27,6 +27,7 @@ export function Revision() {
     actualizar((st) => ({
       ...st,
       revisiones: [...st.revisiones, r],
+      semanasDescarga: res.recomendacion === 'descargar' && confirmada && semana < 12 ? [...new Set([...(st.semanasDescarga ?? []), semana + 1])] : st.semanasDescarga,
       ajustes: res.cambioPropuesto && confirmada
         ? [...st.ajustes, { id: uid(), fecha: f, variable: NOMBRE_REC[res.recomendacion], anterior: 'Plan vigente', nuevo: res.cambioPropuesto, motivo: res.explicacion,
             evidencia: res.hallazgos.map((h) => `${h.pregunta} ${h.respuesta}`).join(' | '), confirmado: true }]

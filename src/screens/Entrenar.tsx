@@ -148,6 +148,7 @@ function TarjetaEjercicio({ sh, idx, pr, irA, activo }: { sh: SesionHecha; idx: 
       {abierto ? (
         <div>
           {con10 && <div class="aviso">{TECNICAS['10+10']}</div>}
+          {pr.alFallo && esUltima && <div class="aviso">Última serie al fallo técnico: seguí hasta que no salga una repetición limpia más. Solo en máquina o polea.</div>}
           <div class="grid2">
             <Stepper etiqueta="Kg" valor={kg} paso={ej.incremento} onCambio={setKg} />
             <Stepper etiqueta="Reps" valor={reps} paso={1} onCambio={setReps} />

@@ -1,5 +1,5 @@
 // Cache simple: red primero para el HTML, cache primero para lo demás. Sin datos personales: esos viven en localStorage.
-const CACHE = 'entreno-v1';
+const CACHE = 'entreno-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
