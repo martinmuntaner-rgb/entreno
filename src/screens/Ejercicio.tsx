@@ -78,6 +78,7 @@ export function Ejercicio({ id, volver }: { id: string; volver: () => void }) {
 
       <Card>
         <h2>Sustituciones</h2>
+        {(ej.variantes ?? []).length > 0 && <p>Si no está la máquina: {(ej.variantes ?? []).map(ejercicioNombre).join(' · ')}</p>}
         <p>Principal: {ejercicioNombre(ej.sustituto)}</p>
         <p>Con dolor o sin equipo: {ejercicioNombre(ej.sustitutoDolor)}</p>
       </Card>

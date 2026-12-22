@@ -736,5 +736,278 @@
     "razon": "Dr. Aaron Horschig (fisioterapeuta, Squat University) en su canal oficial doblado al español: la hiperextensión a 45° se hace con la columna fija y moviendo la cadera, así trabajan glúteos y femorales y no la lumbar.",
     "confianza": "alta",
     "verificado_oembed": true
+  },
+  {
+    "id": "press-plano-barra",
+    "titulo": "Cómo hacer press de banca CORRECTAMENTE para incrementar tus músculos (5 pasos sencillos)",
+    "canal": "Jeremy Ethier en Español",
+    "url": "https://www.youtube.com/watch?v=jlFl7WJ1TzI",
+    "idioma": "es",
+    "duracion": "7:52",
+    "publicado": "2023-09-03",
+    "inicio_seg": null,
+    "cues": [
+      "Escápulas atrás y abajo, leve arco y pies firmes en el piso",
+      "Bajar la barra a la parte media-baja del pecho con los codos a unos 45-70°",
+      "Empujar hacia arriba y algo hacia atrás, manteniendo los glúteos en el banco"
+    ],
+    "errores": [
+      "Abrir los codos a 90°",
+      "Rebotar la barra en el pecho",
+      "Despegar la cola del banco"
+    ],
+    "razon": "Jeremy Ethier (licenciado en Kinesiología), canal oficial en español: 5 pasos del press de banca para hipertrofia.",
+    "confianza": "alta",
+    "verificado_oembed": true
+  },
+  {
+    "id": "remo-unilateral-mancuerna",
+    "titulo": "PARA de J*DER el Remo con Mancuerna ¡ESTA ES LA FORMA APROPIADA!",
+    "canal": "ATHLEAN-X Español",
+    "url": "https://www.youtube.com/watch?v=Pkr1WW3p05A",
+    "idioma": "es",
+    "duracion": "4:59",
+    "publicado": "2023-12-20",
+    "inicio_seg": null,
+    "cues": [
+      "Mano y rodilla apoyadas en el banco, espalda neutra y paralela al piso",
+      "Tirar la mancuerna hacia la cadera, llevando el codo atrás y pegado al cuerpo",
+      "Estirar por completo abajo dejando que el omóplato se separe"
+    ],
+    "errores": [
+      "Rotar el torso para subir más peso",
+      "Tirar hacia el pecho con el codo abierto (pasa a trabajar más espalda alta y deltoides posterior)",
+      "Recorrido corto"
+    ],
+    "razon": "ATHLEAN-X en español (Jeff Cavaliere, fisioterapeuta): forma correcta del remo con mancuerna.",
+    "confianza": "alta",
+    "verificado_oembed": true
+  },
+  {
+    "id": "press-hombros-mancuernas",
+    "titulo": "Overhead Pressing Optimized For Muscle Growth | Targeting The Muscle",
+    "canal": "Renaissance Periodization",
+    "url": "https://www.youtube.com/watch?v=GGpArq725ls",
+    "idioma": "en",
+    "duracion": "10:24",
+    "publicado": "2022-12-08",
+    "inicio_seg": null,
+    "cues": [
+      "Asiento a una altura en la que las manos arranquen a la altura del mentón",
+      "Codos algo por delante del cuerpo, no totalmente abiertos a los costados",
+      "Empujar en vertical sin arquear exageradamente la zona lumbar"
+    ],
+    "errores": [
+      "Hiperextender la lumbar para empujar más peso",
+      "Recorrido corto, sin bajar hasta abajo",
+      "Bloquear los codos de golpe arriba"
+    ],
+    "razon": "Renaissance Periodization, serie 'Targeting The Muscle'. Resumen en español: cómo ajustar el press por encima de la cabeza (máquina y mancuernas) para que trabaje el deltoides anterior: profundidad, posición de codos y control.",
+    "confianza": "alta",
+    "verificado_oembed": true
+  },
+  {
+    "id": "elevaciones-laterales-mancuernas",
+    "titulo": "Cómo desarrollar HOMBROS más ANCHOS Y REDONDOS (Elevaciones Laterales)",
+    "canal": "Fit Generation",
+    "url": "https://www.youtube.com/watch?v=HldK_19NDEI",
+    "idioma": "es",
+    "duracion": "10:10",
+    "publicado": "2024-02-01",
+    "inicio_seg": null,
+    "cues": [
+      "Leve inclinación hacia adelante; subir el brazo en el plano de la escápula (algo adelante del costado)",
+      "Guiar con el codo hasta la altura del hombro, sin encoger",
+      "Bajar lento; en polea, aprovechar la tensión en la parte de abajo del recorrido"
+    ],
+    "errores": [
+      "Balancear el cuerpo para subir",
+      "Encoger los trapecios y subir los hombros",
+      "Usar demasiado peso y acortar el recorrido"
+    ],
+    "razon": "Fit Generation, video dedicado a elevaciones laterales para hombros más anchos: técnica, variantes (mancuerna/polea) y errores.",
+    "confianza": "alta",
+    "verificado_oembed": true
+  },
+  {
+    "id": "face-pull",
+    "titulo": "¡PARA! No Arruines Los JALONES A LA CARA ¡Esta es la Forma Apropiada!",
+    "canal": "ATHLEAN-X Español",
+    "url": "https://www.youtube.com/watch?v=Bc72POZyV6A",
+    "idioma": "es",
+    "duracion": "6:21",
+    "publicado": "2023-12-08",
+    "inicio_seg": null,
+    "cues": [
+      "Cuerda a la altura de la cara, tirar separando las manos hacia las orejas",
+      "Codos altos y rotación externa al final (puños hacia atrás)",
+      "Control en la vuelta; en pec deck invertido, brazos casi extendidos y movimiento hacia atrás sin juntar las escápulas de más"
+    ],
+    "errores": [
+      "Usar demasiado peso y tirar con la espalda baja",
+      "Tirar hacia el cuello con los codos bajos (pasa a ser un remo)",
+      "Encoger los trapecios"
+    ],
+    "razon": "ATHLEAN-X en español (Jeff Cavaliere, fisioterapeuta): forma correcta del face pull. Cubre la opción face pull del ejercicio; para el pec deck invertido aplicar los cues de la tercera línea.",
+    "confianza": "alta",
+    "verificado_oembed": true
+  },
+  {
+    "id": "curl-martillo-mancuernas",
+    "titulo": "Curl martillo con mancuernas: la técnica PERFECTA",
+    "canal": "Sergio Tejeda",
+    "url": "https://www.youtube.com/watch?v=znTSJ_2zJN0",
+    "idioma": "es",
+    "duracion": "2:30",
+    "publicado": "2024-05-16",
+    "inicio_seg": null,
+    "cues": [
+      "Agarre neutro (palmas enfrentadas) durante todo el recorrido",
+      "Codos pegados al cuerpo y quietos",
+      "Subir sin balanceo y bajar lento hasta la extensión completa"
+    ],
+    "errores": [
+      "Balancear el torso",
+      "Adelantar los codos al subir",
+      "Bajada sin control"
+    ],
+    "razon": "Video en español dedicado exactamente al curl martillo con mancuernas. La formación del autor no se pudo verificar, por eso la confianza es media.",
+    "confianza": "media",
+    "verificado_oembed": true
+  },
+  {
+    "id": "hip-thrust-barra",
+    "titulo": "Cómo construir GLÚTEOS GRANDES Y FUERTES con HIP THRUST (técnica avanzada)",
+    "canal": "Fit Generation",
+    "url": "https://www.youtube.com/watch?v=lmUx6WAV-BQ",
+    "idioma": "es",
+    "duracion": "8:08",
+    "publicado": "2024-09-12",
+    "inicio_seg": null,
+    "cues": [
+      "Borde del banco bajo las escápulas y barra en el pliegue de la cadera (con almohadilla)",
+      "Pies a una distancia tal que arriba la canilla quede vertical",
+      "Mentón hacia el pecho y extender la cadera apretando glúteos, sin arquear la lumbar"
+    ],
+    "errores": [
+      "Hiperextender la zona lumbar arriba",
+      "Pies muy lejos (más isquio) o muy cerca (más cuádriceps)",
+      "Recorrido corto sin extender la cadera por completo"
+    ],
+    "razon": "Fit Generation: técnica del hip thrust con barra, detalles avanzados de posición y ejecución.",
+    "confianza": "alta",
+    "verificado_oembed": true
+  },
+  {
+    "id": "gemelos-prensa",
+    "titulo": "8 Calf Raise Mistakes and How to Fix Them",
+    "canal": "Renaissance Periodization",
+    "url": "https://www.youtube.com/watch?v=Xa18jxyeSnM",
+    "idioma": "en",
+    "duracion": "9:24",
+    "publicado": "2020-05-07",
+    "inicio_seg": null,
+    "cues": [
+      "Bajar el talón al máximo y pausar 1-2 segundos en el estiramiento",
+      "Subir hasta quedar sobre la base de los dedos gordos",
+      "Rodillas casi extendidas y fijas durante toda la serie"
+    ],
+    "errores": [
+      "Rebotar abajo sin pausa",
+      "Recorrido parcial a mitad de camino",
+      "Flexionar rodillas para ayudarse con las piernas"
+    ],
+    "razon": "Errores comunes de gemelos (RP); aplican igual en la prensa.",
+    "confianza": "media",
+    "verificado_oembed": true
+  },
+  {
+    "id": "triceps-sobre-cabeza-mancuerna",
+    "titulo": "Overhead Tricep Extension For Maximum Growth | Targeting The Muscle",
+    "canal": "Renaissance Periodization",
+    "url": "https://www.youtube.com/watch?v=IaJWPqP-Bjo",
+    "idioma": "en",
+    "duracion": "8:21",
+    "publicado": "2023-02-16",
+    "inicio_seg": null,
+    "cues": [
+      "De espaldas a la polea, codos apuntando hacia adelante/arriba y cerca de la cabeza",
+      "Bajar hasta un estiramiento profundo del tríceps detrás de la cabeza",
+      "Extender por completo sin mover los hombros"
+    ],
+    "errores": [
+      "Abrir mucho los codos",
+      "Arquear la zona lumbar para empujar",
+      "Recorrido corto, sin aprovechar el estiramiento"
+    ],
+    "razon": "Principios del tríceps sobre la cabeza (RP); aplican igual con mancuerna.",
+    "confianza": "media",
+    "verificado_oembed": true
+  },
+  {
+    "idioma": "en",
+    "duracion": null,
+    "publicado": null,
+    "inicio_seg": null,
+    "confianza": "media",
+    "verificado_oembed": true,
+    "id": "aperturas-pec-deck",
+    "titulo": "How to: Properly Use The Peck Deck Chest Fly Machine With Good Form  (AVOID THIS MISTAKE)",
+    "canal": "Gerardi Performance",
+    "url": "https://www.youtube.com/watch?v=fgXSA2-o0NM",
+    "cues": [
+      "Codos apenas flexionados y fijos",
+      "Abrí hasta el estiramiento",
+      "Juntá apretando el pecho"
+    ],
+    "errores": [
+      "Brazos totalmente rectos al inicio",
+      "Perder el control al volver"
+    ],
+    "razon": "Tutorial del pec deck con el error más común."
+  },
+  {
+    "idioma": "en",
+    "duracion": null,
+    "publicado": null,
+    "inicio_seg": null,
+    "confianza": "media",
+    "verificado_oembed": true,
+    "id": "remo-pecho-apoyado-mancuernas",
+    "titulo": "Chest Supported Incline Dumbbell Row - OPEX Exercise Library",
+    "canal": "OPEX Fitness",
+    "url": "https://www.youtube.com/watch?v=0-DXJiceG-0",
+    "cues": [
+      "Banco a 30-45°, pecho pegado",
+      "Llevá los codos hacia la cadera",
+      "Estirá completo abajo"
+    ],
+    "errores": [
+      "Despegar el pecho",
+      "Adelantar el mentón"
+    ],
+    "razon": "Biblioteca de ejercicios de OPEX; muestra la variante exacta."
+  },
+  {
+    "idioma": "en",
+    "duracion": null,
+    "publicado": null,
+    "inicio_seg": null,
+    "confianza": "media",
+    "verificado_oembed": true,
+    "id": "curl-predicador-barra",
+    "titulo": "How To: Seated EZ Bar Preacher Curl",
+    "canal": "Live Lean TV Daily Exercises",
+    "url": "https://www.youtube.com/watch?v=PIRJogU2-dw",
+    "cues": [
+      "Axila apoyada arriba del banco",
+      "Bajá hasta casi extender el codo, con control",
+      "Subí sin doblar las muñecas"
+    ],
+    "errores": [
+      "Rebotar abajo",
+      "Levantar los codos del apoyo"
+    ],
+    "razon": "Curl predicador con barra Z, la variante exacta."
   }
 ]

@@ -30,6 +30,7 @@ export interface Ejercicio {
   errores: string[]
   sustituto: string // id
   sustitutoDolor: string // id o texto libre
+  variantes?: string[] // mismo movimiento con otro equipo, si no está la máquina
 }
 
 export type Tecnica = 'ninguna' | '10+10'

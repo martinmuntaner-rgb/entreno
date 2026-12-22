@@ -121,12 +121,20 @@ function TarjetaEjercicio({ sh, idx, pr, irA, activo }: { sh: SesionHecha; idx: 
     <Card destacada={abierto}>
       <div class="row between">
         <div>
-          <h3>{idx + 1}. {ej.nombre}{eh.ejercicio !== eh.original && <span class="tag warn" style="margin-left: 6px">sustituto</span>}</h3>
+          <h3>{idx + 1}. {ej.nombre}{eh.ejercicio !== eh.original && <span class="tag warn" style="margin-left: 6px">{(ejercicio(eh.original).variantes ?? []).includes(eh.ejercicio) ? 'variante' : 'sustituto'}</span>}</h3>
           <p class="muted small">{pr.objetivo} · {pr.series}×{pr.repMin}-{pr.repMax}{pr.porLado ? ' por lado' : ''} · RIR {pr.rir.join('-')} · {Math.round(pr.descansoSeg / 60 * 10) / 10} min</p>
         </div>
         <span class="tag">{eh.series.length}/{pr.series}</span>
       </div>
 
+      {(ejercicio(eh.original).variantes ?? []).length > 0 && eh.series.length === 0 && (
+        <div class="row wrap" style="margin-top: 6px; gap: 6px; align-items: center">
+          <span class="small muted">{eh.ejercicio === eh.original ? '¿No está la máquina? Hacé:' : 'Volver a:'}</span>
+          {[eh.original, ...(ejercicio(eh.original).variantes ?? [])].filter((x) => x !== eh.ejercicio).map((id) => (
+            <button class="chip" onClick={() => sustituir(id)}>{ejercicio(id).nombre}</button>
+          ))}
+        </div>
+      )}
       <p class="small" style="margin-top: 6px">
         <b>Anterior:</b> {ult ? ult.series.map((x) => `${num(x.kg, x.kg % 1 ? 1 : 0)}×${x.reps}@${x.rir}`).join(' · ') : 'sin registro'}
       </p>
