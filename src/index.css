@@ -83,3 +83,8 @@ ul.limpia li:first-child { border-top: 0; }
 .sep { height: 1px; background: var(--line); margin: 10px 0; }
 details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Sin zoom al tocar: evita el zoom por doble toque en los botones + y − */
+html, body, button, a, input, select, textarea, label { touch-action: manipulation; }
+button { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+input, select, textarea { font-size: max(16px, 1em); }

@@ -208,48 +208,58 @@
   },
   {
     "id": "press-hombros",
-    "titulo": "Overhead Pressing Optimized For Muscle Growth | Targeting The Muscle",
-    "canal": "Renaissance Periodization",
-    "url": "https://www.youtube.com/watch?v=GGpArq725ls",
+    "titulo": "Machine Shoulder Press (Neutral Grip) | Safe & Effective Shoulder Training",
+    "canal": "Alex McBrairty | Psych-Based Fitness & Friendship",
+    "url": "https://www.youtube.com/watch?v=RYVe9WlQcC4",
     "idioma": "en",
-    "duracion": "10:24",
-    "publicado": "2022-12-08",
+    "duracion": null,
+    "publicado": null,
     "inicio_seg": null,
     "cues": [
-      "Asiento a una altura en la que las manos arranquen a la altura del mentón",
-      "Codos algo por delante del cuerpo, no totalmente abiertos a los costados",
-      "Empujar en vertical sin arquear exageradamente la zona lumbar"
+      [
+        "Asiento con los agarres a la altura del mentón",
+        "Espalda pegada al respaldo, core firme",
+        "Subí sin trabar y bajá controlado"
+      ],
+      [
+        "Arquear la espalda",
+        "Recorrido corto"
+      ]
     ],
     "errores": [
-      "Hiperextender la lumbar para empujar más peso",
-      "Recorrido corto, sin bajar hasta abajo",
-      "Bloquear los codos de golpe arriba"
+      "Arquear la espalda",
+      "Recorrido corto"
     ],
-    "razon": "Renaissance Periodization, serie 'Targeting The Muscle'. Resumen en español: cómo ajustar el press por encima de la cabeza (máquina y mancuernas) para que trabaje el deltoides anterior: profundidad, posición de codos y control.",
-    "confianza": "alta",
+    "razon": "Press de hombros en máquina con agarre neutro, la versión más amable con el hombro.",
+    "confianza": "media",
     "verificado_oembed": true
   },
   {
     "id": "elevaciones-laterales",
-    "titulo": "Cómo desarrollar HOMBROS más ANCHOS Y REDONDOS (Elevaciones Laterales)",
-    "canal": "Fit Generation",
-    "url": "https://www.youtube.com/watch?v=HldK_19NDEI",
-    "idioma": "es",
-    "duracion": "10:10",
-    "publicado": "2024-02-01",
+    "titulo": "🛑 STOP Making This Cable Lateral Raise Mistake!",
+    "canal": "Andrew Kwong (DeltaBolic)",
+    "url": "https://www.youtube.com/watch?v=9ilIKuy6B0g",
+    "idioma": "en",
+    "duracion": null,
+    "publicado": null,
     "inicio_seg": null,
     "cues": [
-      "Leve inclinación hacia adelante; subir el brazo en el plano de la escápula (algo adelante del costado)",
-      "Guiar con el codo hasta la altura del hombro, sin encoger",
-      "Bajar lento; en polea, aprovechar la tensión en la parte de abajo del recorrido"
+      [
+        "Polea a la altura de la mano o la cadera, cable por delante del cuerpo",
+        "Subí con el codo, no con la mano, hasta la altura del hombro",
+        "Bajada lenta hasta cruzar un poco el cuerpo"
+      ],
+      [
+        "Encoger los trapecios",
+        "Inclinarte de más o usar impulso"
+      ]
     ],
     "errores": [
-      "Balancear el cuerpo para subir",
-      "Encoger los trapecios y subir los hombros",
-      "Usar demasiado peso y acortar el recorrido"
+      "Encoger los trapecios",
+      "Inclinarte de más o usar impulso"
     ],
-    "razon": "Fit Generation, video dedicado a elevaciones laterales para hombros más anchos: técnica, variantes (mancuerna/polea) y errores.",
-    "confianza": "alta",
+    "razon": "Fisioterapeuta; corrige el error más común de la elevación lateral en polea.",
+    "confianza": "media",
     "verificado_oembed": true
   },
   {
@@ -438,25 +448,30 @@
   },
   {
     "id": "press-plano",
-    "titulo": "Cómo hacer press de banca CORRECTAMENTE para incrementar tus músculos (5 pasos sencillos)",
-    "canal": "Jeremy Ethier en Español",
-    "url": "https://www.youtube.com/watch?v=jlFl7WJ1TzI",
+    "titulo": "Press de pecho en máquina | Técnica perfecta + ajustes del asiento (Chest Press)",
+    "canal": "Ramona Gorraiz",
+    "url": "https://www.youtube.com/watch?v=lw4uUkBl_HE",
     "idioma": "es",
-    "duracion": "7:52",
-    "publicado": "2023-09-03",
+    "duracion": null,
+    "publicado": null,
     "inicio_seg": null,
     "cues": [
-      "Escápulas atrás y abajo, leve arco y pies firmes en el piso",
-      "Bajar la barra a la parte media-baja del pecho con los codos a unos 45-70°",
-      "Empujar hacia arriba y algo hacia atrás, manteniendo los glúteos en el banco"
+      [
+        "Asiento con los agarres a la altura media del pecho",
+        "Escápulas juntas y pegadas al respaldo",
+        "Empujá sin trabar los codos y volvé lento hasta sentir el estiramiento"
+      ],
+      [
+        "Hombros que se despegan del respaldo",
+        "Recorrido corto atrás"
+      ]
     ],
     "errores": [
-      "Abrir los codos a 90°",
-      "Rebotar la barra en el pecho",
-      "Despegar la cola del banco"
+      "Hombros que se despegan del respaldo",
+      "Recorrido corto atrás"
     ],
-    "razon": "Jeremy Ethier (licenciado en Kinesiología), canal oficial en español: 5 pasos del press de banca para hipertrofia.",
-    "confianza": "alta",
+    "razon": "Tutorial en español de la máquina de press de pecho con el ajuste del asiento, que es lo que más cambia el ejercicio.",
+    "confianza": "media",
     "verificado_oembed": true
   },
   {
@@ -484,25 +499,30 @@
   },
   {
     "id": "remo-unilateral",
-    "titulo": "PARA de J*DER el Remo con Mancuerna ¡ESTA ES LA FORMA APROPIADA!",
-    "canal": "ATHLEAN-X Español",
-    "url": "https://www.youtube.com/watch?v=Pkr1WW3p05A",
-    "idioma": "es",
-    "duracion": "4:59",
-    "publicado": "2023-12-20",
+    "titulo": "How To: Chest Supported Single Arm Machine Seated Row",
+    "canal": "Live Lean TV Daily Exercises",
+    "url": "https://www.youtube.com/watch?v=nhcmIbjUdlE",
+    "idioma": "en",
+    "duracion": null,
+    "publicado": null,
     "inicio_seg": null,
     "cues": [
-      "Mano y rodilla apoyadas en el banco, espalda neutra y paralela al piso",
-      "Tirar la mancuerna hacia la cadera, llevando el codo atrás y pegado al cuerpo",
-      "Estirar por completo abajo dejando que el omóplato se separe"
+      [
+        "Pecho fijo en el apoyo",
+        "Codo hacia la cadera",
+        "Estirá completo adelante dejando que el hombro avance"
+      ],
+      [
+        "Girar el torso",
+        "Recorrido corto"
+      ]
     ],
     "errores": [
-      "Rotar el torso para subir más peso",
-      "Tirar hacia el pecho con el codo abierto (pasa a trabajar más espalda alta y deltoides posterior)",
+      "Girar el torso",
       "Recorrido corto"
     ],
-    "razon": "ATHLEAN-X en español (Jeff Cavaliere, fisioterapeuta): forma correcta del remo con mancuerna.",
-    "confianza": "alta",
+    "razon": "Muestra exactamente la variante elegida: remo a un brazo en máquina con pecho apoyado.",
+    "confianza": "media",
     "verificado_oembed": true
   },
   {
@@ -530,47 +550,52 @@
   },
   {
     "id": "deltoide-posterior",
-    "titulo": "¡PARA! No Arruines Los JALONES A LA CARA ¡Esta es la Forma Apropiada!",
-    "canal": "ATHLEAN-X Español",
-    "url": "https://www.youtube.com/watch?v=Bc72POZyV6A",
-    "idioma": "es",
-    "duracion": "6:21",
-    "publicado": "2023-12-08",
+    "titulo": "How to do a Machine Seated Reverse Fly (Reverse Pec Deck) and NOT Feel Your Traps!",
+    "canal": "Kaylee Jollota",
+    "url": "https://www.youtube.com/watch?v=jWOwdMdtAfk",
+    "idioma": "en",
+    "duracion": null,
+    "publicado": null,
     "inicio_seg": null,
     "cues": [
-      "Cuerda a la altura de la cara, tirar separando las manos hacia las orejas",
-      "Codos altos y rotación externa al final (puños hacia atrás)",
-      "Control en la vuelta; en pec deck invertido, brazos casi extendidos y movimiento hacia atrás sin juntar las escápulas de más"
+      "Brazos casi extendidos",
+      "Abrí hacia atrás sin juntar escápulas al máximo",
+      "Control"
     ],
     "errores": [
       "Usar demasiado peso y tirar con la espalda baja",
       "Tirar hacia el cuello con los codos bajos (pasa a ser un remo)",
       "Encoger los trapecios"
     ],
-    "razon": "ATHLEAN-X en español (Jeff Cavaliere, fisioterapeuta): forma correcta del face pull. Cubre la opción face pull del ejercicio; para el pec deck invertido aplicar los cues de la tercera línea.",
-    "confianza": "alta",
+    "razon": "Pec deck invertido en máquina, con foco en no compensar con los trapecios. Reemplaza al video anterior, que mostraba jalón a la cara.",
+    "confianza": "media",
     "verificado_oembed": true
   },
   {
     "id": "curl-martillo",
-    "titulo": "Curl martillo con mancuernas: la técnica PERFECTA",
-    "canal": "Sergio Tejeda",
-    "url": "https://www.youtube.com/watch?v=znTSJ_2zJN0",
-    "idioma": "es",
-    "duracion": "2:30",
-    "publicado": "2024-05-16",
+    "titulo": "How To: Rope Cable Hammer Curls",
+    "canal": "Jeremy Reid",
+    "url": "https://www.youtube.com/watch?v=PslvRTdHJHY",
+    "idioma": "en",
+    "duracion": null,
+    "publicado": null,
     "inicio_seg": null,
     "cues": [
-      "Agarre neutro (palmas enfrentadas) durante todo el recorrido",
-      "Codos pegados al cuerpo y quietos",
-      "Subir sin balanceo y bajar lento hasta la extensión completa"
+      [
+        "Polea abajo, cuerda con agarre neutro",
+        "Codos pegados al cuerpo y quietos",
+        "Un paso atrás para mantener la tensión abajo"
+      ],
+      [
+        "Balanceo del torso",
+        "Adelantar los codos"
+      ]
     ],
     "errores": [
-      "Balancear el torso",
-      "Adelantar los codos al subir",
-      "Bajada sin control"
+      "Balanceo del torso",
+      "Adelantar los codos"
     ],
-    "razon": "Video en español dedicado exactamente al curl martillo con mancuernas. La formación del autor no se pudo verificar, por eso la confianza es media.",
+    "razon": "Curl martillo con cuerda en polea baja, la variante elegida.",
     "confianza": "media",
     "verificado_oembed": true
   },
