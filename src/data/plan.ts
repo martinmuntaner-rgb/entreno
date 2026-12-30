@@ -31,7 +31,7 @@ const base: Sesion[] = [
   { id: 'inf-b', nombre: 'Tren inferior B · femorales y glúteos', tipo: 'fuerza', pasos: 10000, prescripciones: [
     p('sentadilla-hack', 'Básico de cuádriceps (variante)', 3, 8, 10, 150, { aproximacion: true }),
     p('curl-femoral-acostado', 'Femorales', 3, 8, 12, 90),
-    p('sentadilla-bulgara', 'Unilateral', 2, 8, 10, 120, { porLado: true }),
+    p('sentadilla-bulgara', 'Unilateral', 2, 8, 10, 120),
     p('hip-thrust', 'Glúteos', 2, 10, 12, 120),
     p('extension-cuadriceps', 'Aislamiento de cuádriceps', 2, 12, 15, 90),
     p('gemelos-sentado', 'Gemelos (sóleo)', 3, 12, 15, 75),
@@ -126,7 +126,7 @@ function sumarDias(fecha: string, d: number): string {
 function objetivo(n: number): string {
   if (esLiviana(n)) return 'Semana liviana: mitad de series, RIR 3, sin 10+10, mismas cargas. Recuperar para el bloque siguiente.'
   if (n === 1) return 'Transición: fijar cargas con RIR 1-2, sin técnicas de intensidad.'
-  if (n === 2) return 'Entra el 10+10 en la última serie de cuádriceps (extensión), bíceps y tríceps. Aislados a RIR 0-1.'
+  if (n === 2) return 'Entra el 10+10 en la última serie de cuádriceps (extensión), bíceps y tríceps. En los ejercicios aislados terminás cada serie cuando te queda 1 repetición más, o ninguna.'
   if (n <= 4) return '+1 serie en los ejercicios de brazos y en laterales del martes. Progresión doble.'
   if (n <= 7) return 'Más carga: básicos en 5-8 reps. Rotan curl predicador, remo en polea baja y press francés.'
   if (n === 9) return 'Pico: básicos en 6-10 reps. Rotan curl bayesiano e hiperextensiones a 45°.'
@@ -144,7 +144,7 @@ export const SEMANAS = semanas()
 
 export const TECNICAS: Record<Tecnica, string> = {
   ninguna: '',
-  '10+10': '10+10 (solo la última serie): 10 reps pesadas a RIR 0-1 → bajá ~25-30 % el peso y seguí sin descanso → 10 reps más cerca del fallo. Cuenta como una sola serie. Si la técnica se rompe, cortás.',
+  '10+10': '10+10 va solo en la última serie de los ejercicios que lo indican: 10 repeticiones pesadas, bajás el peso 25-30 % y, sin descansar, 10 más. Son 20 repeticiones y cuentan como 1 serie. Ejemplo: «2 series: 1 de 10 a 12 + 1 de 10+10» = hacés 10 a 12, descansás, y después hacés 10 + 10. Si la técnica se rompe, cortás ahí.',
 }
 
 export function semanaDeFecha(fecha: string): number {

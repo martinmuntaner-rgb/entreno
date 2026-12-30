@@ -46,7 +46,7 @@ export function Inicio({ irA }: { irA: (r: string) => void }) {
       <Card destacada>
         <p class="muted small">Semana {semana} · bloque {semanas()[semana - 1].bloque}{semanas()[semana - 1].provisoria ? ' · provisoria' : ''}</p>
         <h2>{ses.nombre}</h2>
-        {ses.tipo === 'fuerza' && <p class="muted">{ses.prescripciones.length} ejercicios · RIR {ses.prescripciones[0].rir.join('-')}</p>}
+        {ses.tipo === 'fuerza' && <p class="muted">{ses.prescripciones.length} ejercicios · {ses.prescripciones.reduce((a, p) => a + p.series, 0)} series</p>}
         {ses.carrera && <p class="muted">{ses.carrera.kmMin}-{ses.carrera.kmMax} km · {ses.carrera.nota}</p>}
         <p class="muted small">Meta de pasos: {ses.pasos.toLocaleString('es-AR')}</p>
         {ses.tipo !== 'descanso' && <button class="primary full" style="margin-top: 10px" onClick={() => irA('entrenar')}>{hechaHoy ? 'Ver lo de hoy' : ses.tipo === 'carrera' ? 'Registrar carrera' : 'Ir a entrenar'}</button>}

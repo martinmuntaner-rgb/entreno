@@ -57,15 +57,19 @@ export function sugerirCarga(pr: Prescripcion, incremento: number, hist: Histori
   const rango = `${pr.repMin}-${pr.repMax}`
   if (!ult) return { accion: 'elegir', kg: null, repsObjetivo: rango, motivo: `Primera vez: elegí una carga que te deje ${pr.rir[0]}-${pr.rir[1]} reps en reserva.` }
   const s = ult.series
-  const kg = Math.max(...s.map((x) => x.kg))
-  const deTrabajo = s.filter((x) => x.kg === kg)
+  // La serie de 10+10 tiene otras reps y a veces otro peso: la progresión se decide con las series normales.
+  const sin10mas10 = s.filter((x) => !x.parte2 && !x.sinParte2)
+  const normales = sin10mas10.length ? sin10mas10 : s
+  const kg = Math.max(...normales.map((x) => x.kg))
+  const deTrabajo = normales.filter((x) => x.kg === kg)
+  const necesarias = pr.series - (s.length - normales.length)
   if (s.some((x) => x.dolor >= 4)) return { accion: 'revisar-dolor', kg, repsObjetivo: rango, motivo: 'La última vez marcaste dolor ≥ 4. Mantené o usá el sustituto; si se repite, consultá a un profesional.' }
   if (s.some((x) => !x.tecnicaOk)) return { accion: 'mantener', kg, repsObjetivo: rango, motivo: 'Marcaste técnica rota: repetí la carga hasta que salga limpia.' }
   if (deTrabajo[0].reps < pr.repMin) {
     const nuevo = redondear(kg * 0.95, incremento)
     return { accion: 'bajar', kg: nuevo < kg ? nuevo : kg - incremento, repsObjetivo: rango, motivo: `No llegaste al mínimo (${pr.repMin}). Bajá ~5 % y reconstruí.` }
   }
-  const completo = deTrabajo.length >= pr.series && deTrabajo.every((x) => x.reps >= pr.repMax && x.rir >= pr.rir[0])
+  const completo = deTrabajo.length >= necesarias && deTrabajo.every((x) => x.reps >= pr.repMax && x.rir >= pr.rir[0])
   if (completo) {
     const nuevo = Math.max(kg + incremento, redondear(kg * 1.025, incremento))
     return { accion: 'subir', kg: nuevo, repsObjetivo: `${pr.repMin}+`, motivo: `Completaste ${pr.repMax} reps en todas las series con el RIR previsto. Subí a ${nuevo} kg y volvé a ${pr.repMin} reps.` }

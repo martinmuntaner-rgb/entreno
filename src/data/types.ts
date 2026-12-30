@@ -28,6 +28,7 @@ export interface Ejercicio {
   incremento: number // kg mínimos para subir carga
   cues: string[]
   errores: string[]
+  lado?: 'brazo' | 'pierna' // se hace de a un lado: las repeticiones son por cada uno
   sustituto: string // id
   sustitutoDolor: string // id o texto libre
   variantes?: string[] // mismo movimiento con otro equipo, si no está la máquina
@@ -45,7 +46,6 @@ export interface Prescripcion {
   descansoSeg: number
   aproximacion: boolean
   tecnica: Tecnica
-  porLado?: boolean
   alFallo?: boolean // última serie al fallo técnico
 }
 
@@ -78,6 +78,7 @@ export interface SerieHecha {
   tecnicaOk: boolean
   dolor: number // 0-10
   parte2?: { kg: number; reps: number } // segunda parte del 10+10
+  sinParte2?: boolean // era la serie de 10+10 pero solo se hizo la primera parte
 }
 
 export interface EjercicioHecho {

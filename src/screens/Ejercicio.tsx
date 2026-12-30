@@ -1,8 +1,11 @@
 import { useState } from 'preact/hooks'
 import { ejercicio } from '../data/ejercicios'
+import { PASOS } from '../data/pasos'
 import { sesionesDeSemana, semanaDeFecha } from '../data/plan'
 import { videoDe, youtubeId } from '../data/videos'
 import { estancado, historialEjercicio, mejoraReal, record, sugerirCarga } from '../lib/calculos'
+import { resumen } from '../lib/explicar'
+import { SeriesDetalle } from '../ui/SeriesDetalle'
 import { hoy, useEstado } from '../lib/store'
 import { Card, Linea, fechaCorta, num } from '../ui/comp'
 
@@ -22,6 +25,13 @@ export function Ejercicio({ id, volver }: { id: string; volver: () => void }) {
       <button class="ghost" onClick={volver}>← Volver</button>
       <h1>{ej.nombre}</h1>
       <p class="muted">Músculo principal: {ej.musculo}{ej.secundarios?.length ? ` · también ${ej.secundarios.join(', ')}` : ''}</p>
+
+      {pr && <Card destacada><h2>Esta semana</h2><SeriesDetalle pr={pr} ej={ej} /></Card>}
+
+      <Card>
+        <h2>Cómo se hace, paso a paso</h2>
+        <ol>{(PASOS[ej.id] ?? ej.cues).map((c) => <li>{c}</li>)}</ol>
+      </Card>
 
       <Card>
         <h2>Video técnico</h2>
@@ -51,7 +61,7 @@ export function Ejercicio({ id, volver }: { id: string; volver: () => void }) {
       {sug && pr && (
         <Card destacada>
           <h2>Próxima vez</h2>
-          <p>{sug.kg != null ? <b>{num(sug.kg, sug.kg % 1 ? 1 : 0)} kg · </b> : null}{pr.series} × {sug.repsObjetivo} · RIR {pr.rir.join('-')}</p>
+          <p>{sug.kg != null ? <b>{num(sug.kg, sug.kg % 1 ? 1 : 0)} kg · </b> : null}{resumen(pr, ej)}</p>
           <p class="muted small">{sug.motivo}</p>
           {estancado(hist) && <div class="aviso">Tres sesiones sin mejorar: revisá sueño y comida; si sigue, cambiá de rango de reps o de variante en el próximo bloque.</div>}
           {mejoraReal(hist) && <div class="aviso ok">Mejora real: las 2 últimas sesiones superan con claridad a las anteriores.</div>}

@@ -88,3 +88,13 @@ details summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
 html, body, button, a, input, select, textarea, label { touch-action: manipulation; }
 button { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 input, select, textarea { font-size: max(16px, 1em); }
+
+/* Detalle serie por serie */
+.detalle { margin: 8px 0; }
+.paso-serie { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.paso-serie .tag { white-space: nowrap; color: var(--text); }
+.paso-serie p { margin: 2px 0 0; }
+.paso-serie.hecha { opacity: .55; }
+ol { padding-left: 22px; margin: 6px 0; }
+ol li { margin-bottom: 6px; }
+ol.pasos { font-size: .9rem; }

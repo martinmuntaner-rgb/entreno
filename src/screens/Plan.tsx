@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks'
 import { ejercicio } from '../data/ejercicios'
 import { TECNICAS, semanas, sesion, semanaDeFecha } from '../data/plan'
+import { descanso, resumen } from '../lib/explicar'
 import { hoy, useEstado } from '../lib/store'
 import { Card, fechaCorta } from '../ui/comp'
 
@@ -46,7 +47,7 @@ export function Plan({ irA }: { irA: (r: string) => void }) {
                 {x.prescripciones.map((p) => (
                   <li>
                     <button class="ghost" style="padding: 0; min-height: 0; text-align: left" onClick={() => irA('ejercicio/' + p.ejercicio)}><b>{ejercicio(p.ejercicio).nombre}</b></button>
-                    <p class="muted small">{p.series}×{p.repMin}-{p.repMax}{p.porLado ? ' por lado' : ''} · RIR {p.rir.join('-')} · {Math.round(p.descansoSeg / 60 * 10) / 10} min{p.tecnica !== 'ninguna' ? ' · 10+10 en la última' : ''}{p.alFallo ? ' · última al fallo' : ''}</p>
+                    <p class="muted small">{resumen(p, ejercicio(p.ejercicio))} · descanso {descanso(p.descansoSeg)}</p>
                   </li>
                 ))}
               </ul>
@@ -56,7 +57,7 @@ export function Plan({ irA }: { irA: (r: string) => void }) {
       })}
 
       <Card>
-        <h2>Técnicas de intensidad</h2>
+        <h2>Qué es el 10+10</h2>
         <p class="small">{TECNICAS['10+10']}</p>
         <p class="small muted">Origen: reconstruida de tu planificación anterior (cuádriceps, bíceps, tríceps). Se usa con un fin: estímulo extra en aislados seguros sin sumar series.</p>
       </Card>

@@ -1,8 +1,11 @@
 import { useState } from 'preact/hooks'
 import { EJERCICIOS, ejercicio } from '../data/ejercicios'
-import { TECNICAS, sesion, sesionDeFecha, semanaDeFecha } from '../data/plan'
+import { PASOS } from '../data/pasos'
+import { sesion, sesionDeFecha, semanaDeFecha } from '../data/plan'
 import type { Carrera, EjercicioHecho, Prescripcion, SerieHecha, SesionHecha } from '../data/types'
 import { historialEjercicio, sugerirCarga } from '../lib/calculos'
+import { descanso, lleva10mas10, llevaFallo, pesoParte1, pesoParte2, prepararBajada, resumen } from '../lib/explicar'
+import { SeriesDetalle } from '../ui/SeriesDetalle'
 import { actualizar, hoy, uid, useEstado } from '../lib/store'
 import { Card, Chips, Stepper, fechaLarga, iniciarDescanso, num } from '../ui/comp'
 import { videoDe } from '../data/videos'
@@ -41,7 +44,7 @@ export function Entrenar({ irA }: { irA: (r: string) => void }) {
               <h2>{ses.nombre}</h2>
               <p class="muted">{ses.prescripciones.length} ejercicios · {ses.prescripciones.reduce((a, p) => a + p.series, 0)} series efectivas · meta de pasos {ses.pasos.toLocaleString('es-AR')}</p>
               <ul class="limpia" style="margin: 10px 0">
-                {ses.prescripciones.map((p) => <li>{ejercicio(p.ejercicio).nombre} <span class="muted small">· {p.series}×{p.repMin}-{p.repMax} · RIR {p.rir.join('-')}</span></li>)}
+                {ses.prescripciones.map((p) => <li><b>{ejercicio(p.ejercicio).nombre}</b><p class="muted small">{resumen(p, ejercicio(p.ejercicio))} · descanso {descanso(p.descansoSeg)}</p></li>)}
               </ul>
               <button class="primary full" onClick={empezar}>Empezar sesión</button>
             </Card>
@@ -88,32 +91,39 @@ function TarjetaEjercicio({ sh, idx, pr, irA, activo }: { sh: SesionHecha; idx: 
   const sug = sugerirCarga(pr, ej.incremento, hist)
   const ult = hist[hist.length - 1]
   const ultimaSerie = eh.series[eh.series.length - 1]
-  const [kg, setKg] = useState<number>(ultimaSerie?.kg ?? sug.kg ?? ult?.series[0]?.kg ?? s.referencias?.[ej.id] ?? 20)
-  const [reps, setReps] = useState<number>(ultimaSerie?.reps ?? pr.repMax)
+  const esUltima = eh.series.length === pr.series - 1
+  const con10 = lleva10mas10(pr, ej) && esUltima
+  const kgBase = ultimaSerie?.kg ?? sug.kg ?? ult?.series[0]?.kg ?? s.referencias?.[ej.id] ?? 20
+  const [kg, setKg] = useState<number>(con10 ? pesoParte1(kgBase, pr, ej) : kgBase)
+  const [reps, setReps] = useState<number>(con10 ? 10 : ultimaSerie?.reps ?? pr.repMax)
   const [rir, setRir] = useState<number>(pr.rir[1])
   const [tecnicaOk, setTecnicaOk] = useState(true)
   const [dolor, setDolor] = useState(0)
-  const [p2kg, setP2kg] = useState<number>(Math.round(kg * 0.72 / ej.incremento) * ej.incremento)
+  const [p2manual, setP2kg] = useState<number | null>(null)
+  const p2kg = p2manual ?? pesoParte2(kg, ej)
   const [p2reps, setP2reps] = useState(10)
+  const [sinParte2, setSinParte2] = useState(false)
   const [manual, setAbierto] = useState<boolean | null>(null)
   const abierto = manual ?? activo
   const [verSust, setVerSust] = useState(false)
-  const esUltima = eh.series.length === pr.series - 1
-  const con10 = pr.tecnica === '10+10' && esUltima
   const video = videoDe(ej.id)
 
   function guardar(cambio: (e: EjercicioHecho) => EjercicioHecho) {
     actualizar((st) => ({ ...st, sesiones: st.sesiones.map((x) => x.id !== sh.id ? x : { ...x, ejercicios: x.ejercicios.map((e, i) => (i === idx ? cambio(e) : e)) }) }))
   }
   function cargarSerie() {
-    const serie: SerieHecha = { kg, reps, rir, tecnicaOk, dolor, ...(con10 ? { parte2: { kg: p2kg, reps: p2reps } } : {}) }
+    const serie: SerieHecha = { kg, reps, rir, tecnicaOk, dolor, ...(!con10 ? {} : sinParte2 ? { sinParte2: true } : { parte2: { kg: p2kg, reps: p2reps } }) }
     guardar((e) => ({ ...e, series: [...e.series, serie] }))
     setTecnicaOk(true)
+    if (lleva10mas10(pr, ej) && eh.series.length + 1 === pr.series - 1) { setKg(pesoParte1(kg, pr, ej)); setReps(10); setP2kg(null); setP2reps(10); setSinParte2(false) }
     if (eh.series.length + 1 < pr.series) iniciarDescanso(pr.descansoSeg)
     else setAbierto(null)
   }
-  function borrarUltima() { guardar((e) => ({ ...e, series: e.series.slice(0, -1) })) }
-  function sustituir(id: string) { guardar((e) => ({ ...e, ejercicio: id, series: [] })); setVerSust(false) }
+  function borrarUltima() {
+    if (ultimaSerie) { setKg(ultimaSerie.kg); setReps(ultimaSerie.reps); setP2kg(ultimaSerie.parte2?.kg ?? null) }
+    guardar((e) => ({ ...e, series: e.series.slice(0, -1) }))
+  }
+  function sustituir(id: string) { guardar((e) => ({ ...e, ejercicio: id, series: [] })); setP2kg(null); setVerSust(false) }
 
   const colorSug = { subir: 'ok', mantener: 'info', bajar: 'warn', elegir: 'info', 'revisar-dolor': 'bad' }[sug.accion]
 
@@ -122,10 +132,17 @@ function TarjetaEjercicio({ sh, idx, pr, irA, activo }: { sh: SesionHecha; idx: 
       <div class="row between">
         <div>
           <h3>{idx + 1}. {ej.nombre}{eh.ejercicio !== eh.original && <span class="tag warn" style="margin-left: 6px">{(ejercicio(eh.original).variantes ?? []).includes(eh.ejercicio) ? 'variante' : 'sustituto'}</span>}</h3>
-          <p class="muted small">{pr.objetivo} · {pr.series}×{pr.repMin}-{pr.repMax}{pr.porLado ? ' por lado' : ''} · RIR {pr.rir.join('-')} · {Math.round(pr.descansoSeg / 60 * 10) / 10} min</p>
+          <p class="small"><b>{resumen(pr, ej)}</b></p>
         </div>
-        <span class="tag">{eh.series.length}/{pr.series}</span>
+        <span class="tag" style="white-space: nowrap">{eh.series.length} de {pr.series}</span>
       </div>
+      {abierto && <SeriesDetalle pr={pr} ej={ej} hechas={eh.series.length} />}
+      {abierto && (
+        <details open={eh.series.length === 0}>
+          <summary>Cómo se hace, paso a paso</summary>
+          <ol class="pasos">{(PASOS[ej.id] ?? ej.cues).map((c) => <li>{c}</li>)}</ol>
+        </details>
+      )}
 
       {(ejercicio(eh.original).variantes ?? []).length > 0 && eh.series.length === 0 && (
         <div class="row wrap" style="margin-top: 6px; gap: 6px; align-items: center">
@@ -139,7 +156,7 @@ function TarjetaEjercicio({ sh, idx, pr, irA, activo }: { sh: SesionHecha; idx: 
         <b>Anterior:</b> {ult ? ult.series.map((x) => `${num(x.kg, x.kg % 1 ? 1 : 0)}×${x.reps}@${x.rir}`).join(' · ') : 'sin registro'}
       </p>
       <p class="small"><span class={'tag ' + colorSug}>{sug.accion === 'subir' ? 'Subir' : sug.accion === 'bajar' ? 'Bajar' : sug.accion === 'revisar-dolor' ? 'Dolor' : sug.accion === 'elegir' ? 'Elegir carga' : 'Mantener'}{sug.kg != null ? ` · ${num(sug.kg, sug.kg % 1 ? 1 : 0)} kg` : ''}</span> <span class="muted">{sug.motivo}</span></p>
-      {pr.aproximacion && eh.series.length === 0 && <p class="small muted">Aproximación: 50 % × 8 · 70 % × 4 · 85 % × 2 (no se registran).</p>}
+      {pr.aproximacion && eh.series.length === 0 && <p class="small muted">Antes de la serie 1, calentá con 3 series cortas que no cuentan ni se anotan: 8 repeticiones con la mitad del peso, 4 con el 70 % y 2 con el 85 %.</p>}
 
       {eh.series.length > 0 && (
         <div style="margin-top: 8px">
@@ -155,19 +172,31 @@ function TarjetaEjercicio({ sh, idx, pr, irA, activo }: { sh: SesionHecha; idx: 
 
       {abierto ? (
         <div>
-          {con10 && <div class="aviso">{TECNICAS['10+10']}</div>}
-          {pr.alFallo && esUltima && <div class="aviso">Última serie al fallo técnico: seguí hasta que no salga una repetición limpia más. Solo en máquina o polea.</div>}
-          <div class="grid2">
-            <Stepper etiqueta="Kg" valor={kg} paso={ej.incremento} onCambio={setKg} />
-            <Stepper etiqueta="Reps" valor={reps} paso={1} onCambio={setReps} />
-          </div>
-          <Chips etiqueta="RIR (reps que te quedaban)" opciones={[0, 1, 2, 3, 4].map((v) => ({ v, t: v === 4 ? '4+' : String(v) }))} valor={rir} onCambio={setRir} />
           {con10 && (
-            <div class="grid2">
-              <Stepper etiqueta="Kg 2ª parte" valor={p2kg} paso={ej.incremento} onCambio={setP2kg} />
-              <Stepper etiqueta="Reps 2ª parte" valor={p2reps} paso={1} onCambio={setP2reps} />
+            <div class="aviso">
+              <b>Esta serie es 10 + 10:</b>
+              <ol class="pasos">
+                <li>10 repeticiones con {num(kg, kg % 1 ? 1 : 0)} kg. Tienen que costar: que te quede 1 más, o ninguna.</li>
+                <li>Bajá a {num(p2kg, p2kg % 1 ? 1 : 0)} kg, sin descansar (menos de 15 segundos).</li>
+                <li>10 repeticiones más. Si la técnica se rompe, cortá ahí.</li>
+              </ol>
+              {ej.lado && <p>Hacé los 3 pasos con un {ej.lado} y después con el otro.</p>}
+              <p>{prepararBajada(ej)}</p>
             </div>
           )}
+          {llevaFallo(pr, ej) && esUltima && <div class="aviso">Última serie al fallo técnico: seguí hasta que no salga una repetición limpia más.</div>}
+          <div class="grid2">
+            <Stepper etiqueta={con10 ? 'Kg · primeras 10' : 'Kg'} valor={kg} paso={ej.incremento} onCambio={setKg} />
+            <Stepper etiqueta={con10 ? 'Reps · primeras 10' : 'Repeticiones'} valor={reps} paso={1} onCambio={setReps} />
+          </div>
+          {con10 && !sinParte2 && (
+            <div class="grid2">
+              <Stepper etiqueta="Kg · otras 10" valor={p2kg} paso={ej.incremento} onCambio={setP2kg} />
+              <Stepper etiqueta="Reps · otras 10" valor={p2reps} paso={1} onCambio={setP2reps} />
+            </div>
+          )}
+          {con10 && <button class={'chip' + (sinParte2 ? ' on' : '')} style="margin-top: 8px" aria-pressed={sinParte2} onClick={() => setSinParte2(!sinParte2)}>No hice las otras 10</button>}
+          <Chips etiqueta={con10 ? '¿Cuántas más podrías haber hecho al terminar las primeras 10? (RIR)' : '¿Cuántas más podrías haber hecho? (RIR)'} opciones={[0, 1, 2, 3, 4].map((v) => ({ v, t: v === 4 ? '4+' : String(v) }))} valor={rir} onCambio={setRir} />
           <details>
             <summary>Técnica y dolor {(!tecnicaOk || dolor > 0) && '•'}</summary>
             <div class="row wrap">

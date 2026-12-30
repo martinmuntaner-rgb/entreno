@@ -216,15 +216,9 @@
     "publicado": null,
     "inicio_seg": null,
     "cues": [
-      [
-        "Asiento con los agarres a la altura del mentón",
-        "Espalda pegada al respaldo, core firme",
-        "Subí sin trabar y bajá controlado"
-      ],
-      [
-        "Arquear la espalda",
-        "Recorrido corto"
-      ]
+      "Asiento con los agarres a la altura del mentón",
+      "Espalda pegada al respaldo, core firme",
+      "Subí sin trabar y bajá controlado"
     ],
     "errores": [
       "Arquear la espalda",
@@ -244,15 +238,9 @@
     "publicado": null,
     "inicio_seg": null,
     "cues": [
-      [
-        "Polea a la altura de la mano o la cadera, cable por delante del cuerpo",
-        "Subí con el codo, no con la mano, hasta la altura del hombro",
-        "Bajada lenta hasta cruzar un poco el cuerpo"
-      ],
-      [
-        "Encoger los trapecios",
-        "Inclinarte de más o usar impulso"
-      ]
+      "Polea a la altura de la mano o la cadera, cable por delante del cuerpo",
+      "Subí con el codo, no con la mano, hasta la altura del hombro",
+      "Bajada lenta hasta cruzar un poco el cuerpo"
     ],
     "errores": [
       "Encoger los trapecios",
@@ -456,15 +444,9 @@
     "publicado": null,
     "inicio_seg": null,
     "cues": [
-      [
-        "Asiento con los agarres a la altura media del pecho",
-        "Escápulas juntas y pegadas al respaldo",
-        "Empujá sin trabar los codos y volvé lento hasta sentir el estiramiento"
-      ],
-      [
-        "Hombros que se despegan del respaldo",
-        "Recorrido corto atrás"
-      ]
+      "Asiento con los agarres a la altura media del pecho",
+      "Escápulas juntas y pegadas al respaldo",
+      "Empujá sin trabar los codos y volvé lento hasta sentir el estiramiento"
     ],
     "errores": [
       "Hombros que se despegan del respaldo",
@@ -507,15 +489,9 @@
     "publicado": null,
     "inicio_seg": null,
     "cues": [
-      [
-        "Pecho fijo en el apoyo",
-        "Codo hacia la cadera",
-        "Estirá completo adelante dejando que el hombro avance"
-      ],
-      [
-        "Girar el torso",
-        "Recorrido corto"
-      ]
+      "Pecho fijo en el apoyo",
+      "Codo hacia la cadera",
+      "Estirá completo adelante dejando que el hombro avance"
     ],
     "errores": [
       "Girar el torso",
@@ -581,15 +557,9 @@
     "publicado": null,
     "inicio_seg": null,
     "cues": [
-      [
-        "Polea abajo, cuerda con agarre neutro",
-        "Codos pegados al cuerpo y quietos",
-        "Un paso atrás para mantener la tensión abajo"
-      ],
-      [
-        "Balanceo del torso",
-        "Adelantar los codos"
-      ]
+      "Polea abajo, cuerda con agarre neutro",
+      "Codos pegados al cuerpo y quietos",
+      "Un paso atrás para mantener la tensión abajo"
     ],
     "errores": [
       "Balanceo del torso",
